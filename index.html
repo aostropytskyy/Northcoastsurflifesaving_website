@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>North Coast Surf Lifesaving Club | Portrush, Northern Ireland</title>
+  <meta name="description" content="North Coast Surf Lifesaving Club — Launching Summer 2027 in Portrush, Northern Ireland. Affiliated with RLSS UK." />
+
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Theme Customization -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0B2545',
+              dark: '#071930',
+              light: '#133A68',
+            },
+            lifesave: {
+              red: '#D62828',
+              redDark: '#B31F1F',
+              yellow: '#FCBF49',
+              yellowDark: '#E5A82E',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom subtle hero pattern and accordion transitions */
+    .hero-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+      opacity: 0;
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 300px;
+      opacity: 1;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-icon {
+      transition: transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-lifesave-yellow selection:text-navy">
+
+  <!-- =========================================================
+       1. STICKY NAVIGATION BAR
+       EDIT: Replace the SVG badge below with your real logo <img>
+  ========================================================== -->
+  <header class="sticky top-0 z-50 bg-navy/95 backdrop-blur-md border-b border-white/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand / Logo Placeholder -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <!-- TODO: Swap this placeholder emblem for <img src="assets/logo.png" alt="North Coast Surf Lifesaving Club Logo" class="h-11 w-11 rounded-full object-cover" /> -->
+          <div class="h-11 w-11 rounded-xl bg-gradient-to-br from-lifesave-red to-lifesave-redDark flex items-center justify-center shadow-md border-2 border-lifesave-yellow group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5.25-3.5 9.74-8 11-4.5-1.26-8-5.75-8-11V7l8-4z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12c1.5-1.5 2.5 1.5 4 0s2.5 1.5 4 0" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-white font-extrabold text-base sm:text-lg tracking-tight">North Coast</span>
+            <span class="block text-lifesave-yellow text-[11px] sm:text-xs font-semibold uppercase tracking-wider">Surf Lifesaving Club</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7" aria-label="Main navigation">
+          <a href="#about" class="text-slate-200 hover:text-lifesave-yellow font-medium text-sm transition-colors">About</a>
+          <a href="#programs" class="text-slate-200 hover:text-lifesave-yellow font-medium text-sm transition-colors">Programs</a>
+          <a href="#schedule" class="text-slate-200 hover:text-lifesave-yellow font-medium text-sm transition-colors">Schedule</a>
+          <a href="#faq" class="text-slate-200 hover:text-lifesave-yellow font-medium text-sm transition-colors">FAQ</a>
+          <a href="#join" class="text-slate-200 hover:text-lifesave-yellow font-medium text-sm transition-colors">Join</a>
+          <a href="#join" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-lifesave-red hover:bg-lifesave-redDark text-white font-semibold text-sm shadow-md transition-all hover:-translate-y-0.5">
+            Register Interest
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 focus:outline-none" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg id="menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-dark border-t border-white/10 px-4 pt-3 pb-5 space-y-2">
+      <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 hover:text-lifesave-yellow font-medium">About</a>
+      <a href="#programs" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 hover:text-lifesave-yellow font-medium">Programs</a>
+      <a href="#schedule" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 hover:text-lifesave-yellow font-medium">Schedule</a>
+      <a href="#faq" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 hover:text-lifesave-yellow font-medium">FAQ</a>
+      <a href="#join" class="mobile-nav-link block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 hover:text-lifesave-yellow font-medium">Join</a>
+      <div class="pt-2">
+        <a href="#join" class="mobile-nav-link block w-full text-center px-5 py-3 rounded-xl bg-lifesave-red hover:bg-lifesave-redDark text-white font-semibold shadow">
+          Register Interest
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         2. HERO BANNER
+         EDIT: You can add a background photo with a dark overlay later
+    ========================================================== -->
+    <section class="relative bg-navy overflow-hidden hero-pattern">
+      <!-- Subtle accent gradient -->
+      <div class="absolute inset-0 bg-gradient-to-br from-navy-dark/90 via-navy/85 to-navy-light/80"></div>
+      <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-lifesave-red/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -top-24 -left-24 w-96 h-96 bg-lifesave-yellow/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Hero Text -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lifesave-yellow/15 border border-lifesave-yellow/40 text-lifesave-yellow text-xs sm:text-sm font-semibold mb-6">
+              <span class="w-2 h-2 rounded-full bg-lifesave-yellow animate-pulse"></span>
+              Launching Summer 2027 &bull; Portrush, Northern Ireland
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-6">
+              North Coast <span class="text-lifesave-yellow">Surf Lifesaving</span> Club
+            </h1>
+
+            <p class="text-lg sm:text-xl text-slate-200 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+              Training Tomorrow&rsquo;s Lifesavers on the North Coast. Building ocean confidence, rescue skills, and a supportive coastal community&mdash;affiliated with <strong class="text-white">RLSS UK</strong>.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a href="#join" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-lifesave-red hover:bg-lifesave-redDark text-white font-bold text-base shadow-lg transition-all hover:-translate-y-0.5">
+                Register Your Interest
+              </a>
+              <a href="#programs" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-base transition-all">
+                Explore Programs
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Visual Placeholder Block -->
+          <!-- TODO: Replace placeholder image URL with a real Portrush beach / surf lifesaving action photo -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/15 bg-navy-light">
+              <img
+                src="https://placehold.co/800x600/133A68/FCBF49?text=Replace+With+Portrush+Beach+%2F+Club+Photo"
+                alt="Placeholder for North Coast Surf Lifesaving Club beach photo"
+                class="w-full h-72 sm:h-80 lg:h-96 object-cover"
+                onerror="this.src='https://placehold.co/800x600/0B2545/FFFFFF?text=North+Coast+Surf+Lifesaving'"
+              />
+              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-navy-dark/95 via-navy-dark/60 to-transparent p-5">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <p class="text-white font-bold text-sm">RLSS UK Affiliated</p>
+                    <p class="text-slate-300 text-xs">Portrush &bull; Causeway Coast</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-lifesave-red text-white text-xs font-bold uppercase tracking-wide">
+                    2027 Launch
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom Wave Divider -->
+      <div class="relative -mb-1 text-slate-50">
+        <svg viewBox="0 0 1440 70" fill="currentColor" class="w-full h-10 sm:h-14" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,32L80,37.3C160,43,320,53,480,48C640,43,800,21,960,16C1120,11,1280,21,1360,26.7L1440,32L1440,70L1360,70C1280,70,1120,70,960,70C800,70,640,70,480,70C320,70,160,70,80,70L0,70Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ABOUT & MISSION SECTION
+         EDIT: Update the club story paragraphs as your plans finalize
+    ========================================================== -->
+    <section id="about" class="py-20 sm:py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl mx-auto text-center mb-14">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-lifesave-red/10 text-lifesave-red font-bold text-xs uppercase tracking-wider mb-3">
+            About &amp; Mission
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight mb-4">
+            Building Safer Waters on the North Coast
+          </h2>
+          <p class="text-slate-600 text-lg leading-relaxed">
+            North Coast Surf Lifesaving Club is a brand-new, community-driven club launching in <strong>Portrush in Summer 2027</strong>. Affiliated with the <strong>Royal Life Saving Society UK (RLSS UK)</strong>, our mission is to equip locals of all ages with vital water safety knowledge, rescue skills, and lifelong ocean confidence.
+          </p>
+        </div>
+
+        <!-- 3 Feature Cards -->
+        <div class="grid md:grid-cols-3 gap-8">
+
+          <!-- Card 1: Qualified Coaching -->
+          <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 rounded-xl bg-navy text-lifesave-yellow flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-navy mb-2">Qualified Coaching</h3>
+            <p class="text-slate-600 leading-relaxed">
+              Structured, safety-first sessions guided by qualified RLSS UK trainers and experienced water safety volunteers.
+            </p>
+          </div>
+
+          <!-- Card 2: Beach & Surf Skills -->
+          <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 rounded-xl bg-lifesave-red text-white flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 15c2.5-2.5 5 2.5 7.5 0s5 2.5 7.5 0 3.5 1 3.5 1M3 19c2.5-2.5 5 2.5 7.5 0s5 2.5 7.5 0 3.5 1 3.5 1M12 3v6m0 0l-3-3m3 3l3-3" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-navy mb-2">Beach &amp; Surf Skills</h3>
+            <p class="text-slate-600 leading-relaxed">
+              Learn rip current awareness, surf swimming, board rescues, CPR, and first aid right on Portrush&rsquo;s coastline.
+            </p>
+          </div>
+
+          <!-- Card 3: Community Spirit -->
+          <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 rounded-xl bg-lifesave-yellow text-navy flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-navy mb-2">Community Spirit</h3>
+            <p class="text-slate-600 leading-relaxed">
+              A welcoming, inclusive environment where teamwork, fitness, and friendships grow alongside lifesaving skills.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. TRAINING & PROGRAMS SECTION
+         EDIT: Fill in exact age ranges and swim requirements
+    ========================================================== -->
+    <section id="programs" class="py-20 sm:py-24 bg-white border-y border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-3xl mx-auto text-center mb-14">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-navy/10 text-navy font-bold text-xs uppercase tracking-wider mb-3">
+            Training &amp; Programs
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight mb-4">
+            Pathways for Every Age &amp; Ability
+          </h2>
+          <p class="text-slate-600 text-lg">
+            Whether you&rsquo;re stepping into the surf for the first time or looking to gain lifesaving qualifications, we&rsquo;ll have a group for you.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+          <!-- Tier 1: Nippers / Juniors -->
+          <div class="flex flex-col bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden hover:border-lifesave-yellow transition-colors">
+            <div class="h-2 bg-lifesave-yellow"></div>
+            <div class="p-8 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="text-2xl font-extrabold text-navy">Nippers / Juniors</h3>
+                <span class="px-3 py-1 rounded-full bg-lifesave-yellow/25 text-navy text-xs font-bold">
+                  [Ages: e.g. 7&ndash;12]
+                </span>
+              </div>
+              <p class="text-slate-600 mb-6">
+                Fun, engaging beach games and water safety basics designed to build confidence in and around the ocean.
+              </p>
+              <ul class="space-y-3 text-sm text-slate-700 mb-8 flex-1">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lifesave-red font-bold mt-0.5">&#10003;</span>
+                  <span><strong>Swim Req:</strong> [Placeholder &mdash; e.g., confident swimming 25m&ndash;50m]</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lifesave-red font-bold mt-0.5">&#10003;</span>
+                  <span>Beach flags, wading, and basic surf awareness</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lifesave-red font-bold mt-0.5">&#10003;</span>
+                  <span>Introduction to rescue boards &amp; teamwork</span>
+                </li>
+              </ul>
+              <a href="#join" class="inline-flex items-center justify-center w-full py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-semibold text-sm transition-colors">
+                Register Nipper Interest
+              </a>
+            </div>
+          </div>
+
+          <!-- Tier 2: Youth -->
+          <div class="flex flex-col bg-slate-50 rounded-2xl border-2 border-navy overflow-hidden shadow-md relative">
+            <div class="h-2 bg-lifesave-red"></div>
+            <div class="p-8 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="text-2xl font-extrabold text-navy">Youth</h3>
+                <span class="px-3 py-1 rounded-full bg-lifesave-red/15 text-lifesave-red text-xs font-bold">
+                  [Ages: e.g. 13&ndash;17]
+                </span>
+              </div>
+              <p class="text-slate-600 mb-6">
+                Develop surf fitness, rescue techniques, and leadership skills with pathways toward recognised qualifications.
+              </p>
+              <ul class="space-y-3 text-sm text-slate-700 mb-8 flex-1">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lifesave-red font-bold mt-0.5">&#10003;</span>
+                  <span><strong>Swim Req:</strong> [Placeholder &mdash; e.g., confident swimming 200m+ in open water]</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lifesave-red font-bold mt-0.5">&#10003;</span>
+                  <span>Rescue board &amp; tube tow training</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lifesave-red font-bold mt-0.5">&#10003;</span>
+                  <span>First aid, CPR &amp; RLSS UK progression</span>
+                </li>
+              </ul>
+              <a href="#join" class="inline-flex items-center justify-center w-full py-3 rounded-xl bg-lifesave-red hover:bg-lifesave-redDark text-white font-semibold text-sm transition-colors">
+                Register Youth Interest
+              </a>
+            </div>
+          </div>
+
+          <!-- Tier 3: Adults & Seniors -->
+          <div class="flex flex-col bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden hover:border-navy transition-colors">
+            <div class="h-2 bg-navy"></div>
+            <div class="p-8 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="text-2xl font-extrabold text-navy">Adults &amp; Seniors</h3>
+                <span class="px-3 py-1 rounded-full bg-navy/10 text-navy text-xs font-bold">
+                  [Ages: 18+]
+                </span>
+              </div>
+              <p class="text-slate-600 mb-6">
+                Stay ocean-fit, learn practical rescue skills, or train to become a volunteer coach and support the next generation.
+              </p>
+              <ul class="space-y-3 text-sm text-slate-700 mb-8 flex-1">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lifesave-red font-bold mt-0.5">&#10003;</span>
+                  <span><strong>Swim Req:</strong> [Placeholder &mdash; e.g., comfortable swimming in open water]</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lifesave-red font-bold mt-0.5">&#10003;</span>
+                  <span>Open-water fitness, surf skills &amp; rescue craft</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-lifesave-red font-bold mt-0.5">&#10003;</span>
+                  <span>Opportunities to qualify as a coach or helper</span>
+                </li>
+              </ul>
+              <a href="#join" class="inline-flex items-center justify-center w-full py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-semibold text-sm transition-colors">
+                Register Adult Interest
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. TRAINING SCHEDULE & LOCATION SECTION
+         EDIT: Update beach meeting point, days, and exact times
+    ========================================================== -->
+    <section id="schedule" class="py-20 sm:py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+
+          <!-- Schedule Table -->
+          <div class="lg:col-span-7">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-lifesave-yellow/30 text-navy font-bold text-xs uppercase tracking-wider mb-3">
+              Schedule &amp; Location
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight mb-4">
+              Planned Training Times
+            </h2>
+            <p class="text-slate-600 mb-8">
+              Exact session times will be confirmed closer to our <strong>Summer 2027 launch</strong>. Below is our provisional template&mdash;register your interest to be notified first.
+            </p>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-navy text-white text-xs uppercase tracking-wider">
+                      <th class="py-4 px-5 font-semibold">Group</th>
+                      <th class="py-4 px-5 font-semibold">Day</th>
+                      <th class="py-4 px-5 font-semibold">Time (TBC)</th>
+                      <th class="py-4 px-5 font-semibold">Location</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 text-sm">
+                    <!-- TODO: Update with confirmed days & times -->
+                    <tr class="hover:bg-slate-50 transition-colors">
+                      <td class="py-4 px-5 font-bold text-navy">Nippers / Juniors</td>
+                      <td class="py-4 px-5 text-slate-700">[e.g. Saturday]</td>
+                      <td class="py-4 px-5 text-slate-700">[09:30 &ndash; 11:00]</td>
+                      <td class="py-4 px-5 text-slate-600">Portrush Beach</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 transition-colors">
+                      <td class="py-4 px-5 font-bold text-navy">Youth</td>
+                      <td class="py-4 px-5 text-slate-700">[e.g. Saturday]</td>
+                      <td class="py-4 px-5 text-slate-700">[11:15 &ndash; 12:45]</td>
+                      <td class="py-4 px-5 text-slate-600">Portrush Beach</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 transition-colors">
+                      <td class="py-4 px-5 font-bold text-navy">Adults &amp; Seniors</td>
+                      <td class="py-4 px-5 text-slate-700">[e.g. Wednesday / Sat]</td>
+                      <td class="py-4 px-5 text-slate-700">[18:30 &ndash; 20:00]</td>
+                      <td class="py-4 px-5 text-slate-600">Portrush Beach</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="bg-slate-50 px-5 py-3 border-t border-slate-200 text-xs text-slate-500">
+                * All beach sessions are weather- and tide-dependent. Indoor/pool theory options may be added in winter.
+              </div>
+            </div>
+          </div>
+
+          <!-- Location Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-navy text-white rounded-2xl p-8 shadow-lg">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-lifesave-red flex items-center justify-center">
+                  <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <h3 class="text-xl font-bold">Meeting Point</h3>
+              </div>
+
+              <p class="text-slate-200 mb-5 leading-relaxed">
+                <strong>[Exact Beach Placeholder &mdash; e.g., East Strand / West Strand]</strong><br />
+                Portrush, County Antrim, Northern Ireland<br />
+                <span class="text-sm text-lifesave-yellow">Postcode: [BT56 XXX]</span>
+              </p>
+
+              <!-- Map Placeholder Box -->
+              <!-- TODO: Replace with an embedded Google Map iframe or static beach map image -->
+              <div class="rounded-xl overflow-hidden border border-white/15 bg-navy-light mb-5">
+                <img
+                  src="https://placehold.co/600x320/133A68/FFFFFF?text=Map+Placeholder+%E2%80%94+Portrush+Beach"
+                  alt="Map placeholder for Portrush beach meeting point"
+                  class="w-full h-44 object-cover"
+                />
+              </div>
+
+              <p class="text-xs text-slate-300">
+                Look for the club flags and coaches near the meeting point 15 minutes before sessions begin.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. INTERACTIVE ACCORDION FAQ SECTION
+         EDIT: Update answers as kit, fee, and launch details are finalized
+    ========================================================== -->
+    <section id="faq" class="py-20 sm:py-24 bg-white border-t border-slate-200/70">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="text-center mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-navy/10 text-navy font-bold text-xs uppercase tracking-wider mb-3">
+            FAQ
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight mb-4">
+            Frequently Asked Questions
+          </h2>
+          <p class="text-slate-600 text-lg">
+            Quick answers while we prepare for our Summer 2027 launch.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+
+          <!-- FAQ 1 -->
+          <div class="accordion-item bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-bold text-navy hover:bg-slate-100/70 transition-colors focus:outline-none">
+              <span>What should I bring to a session?</span>
+              <svg class="accordion-icon w-5 h-5 text-lifesave-red shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <div class="px-6 pb-5 text-slate-600 leading-relaxed">
+                Bring swimwear, a towel, warm layers for after you get out of the water, a reusable water bottle, and any personal medication (such as an inhaler). Full kit lists will be sent out before your first session.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="accordion-item bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-bold text-navy hover:bg-slate-100/70 transition-colors focus:outline-none">
+              <span>Do I need my own wetsuit or equipment?</span>
+              <svg class="accordion-icon w-5 h-5 text-lifesave-red shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <div class="px-6 pb-5 text-slate-600 leading-relaxed">
+                A suitable wetsuit for the North Coast water is recommended (typically 4/3mm or 5/4mm depending on the month). The club aims to provide shared rescue boards, tubes, and safety gear during sessions. <em>[Edit this note once club kit stock is confirmed.]</em>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="accordion-item bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-bold text-navy hover:bg-slate-100/70 transition-colors focus:outline-none">
+              <span>Do I need prior lifesaving qualifications to join?</span>
+              <svg class="accordion-icon w-5 h-5 text-lifesave-red shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <div class="px-6 pb-5 text-slate-600 leading-relaxed">
+                No prior lifesaving qualifications are required! You just need a basic level of water confidence appropriate for your age group. We&rsquo;ll teach you everything else step by step.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="accordion-item bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-bold text-navy hover:bg-slate-100/70 transition-colors focus:outline-none">
+              <span>How much will membership cost?</span>
+              <svg class="accordion-icon w-5 h-5 text-lifesave-red shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="accordion-content">
+              <div class="px-6 pb-5 text-slate-600 leading-relaxed">
+                <strong>[Membership Fees Placeholder &mdash; To Be Confirmed]</strong> We are committed to keeping fees affordable and accessible for the local community. Register your interest below and we&rsquo;ll share full membership pricing ahead of our Summer 2027 launch.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. REGISTER INTEREST / CONTACT FORM
+         EDIT: Paste your Formspree or Web3Forms endpoint in the <form action="...">
+    ========================================================== -->
+    <section id="join" class="py-20 sm:py-24 bg-navy relative overflow-hidden">
+      <div class="absolute -top-20 right-0 w-80 h-80 bg-lifesave-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 left-0 w-80 h-80 bg-lifesave-red/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-lifesave-yellow/20 text-lifesave-yellow font-bold text-xs uppercase tracking-wider mb-3">
+            Join the Launch
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
+            Register Your Interest
+          </h2>
+          <p class="text-slate-300 text-lg max-w-2xl mx-auto">
+            Want to join as a Nipper, Youth, Adult member, or volunteer coach? Leave your details and we&rsquo;ll keep you updated for Summer 2027.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl">
+          <!--
+            TODO: CONNECT TO A FREE FORM BACKEND
+            Option A (Formspree): Replace action="#" with action="https://formspree.io/f/YOUR_FORM_ID"
+            Option B (Web3Forms): Replace action="#" with action="https://api.web3forms.com/submit"
+                                  and add <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+          -->
+          <form id="interest-form" action="#" method="POST" class="space-y-6">
+            <div class="grid sm:grid-cols-2 gap-6">
+              <!-- Name -->
+              <div>
+                <label for="name" class="block text-sm font-semibold text-navy mb-2">Full Name *</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  placeholder="Your name"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition"
+                />
+              </div>
+
+              <!-- Email -->
+              <div>
+                <label for="email" class="block text-sm font-semibold text-navy mb-2">Email Address *</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition"
+                />
+              </div>
+            </div>
+
+            <!-- Age Group / Interest -->
+            <div>
+              <label for="interest" class="block text-sm font-semibold text-navy mb-2">Age Group / Interest *</label>
+              <select
+                id="interest"
+                name="interest"
+                required
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition"
+              >
+                <option value="" disabled selected>Select an option...</option>
+                <option value="nippers">Nippers / Juniors</option>
+                <option value="youth">Youth</option>
+                <option value="adults">Adults &amp; Seniors</option>
+                <option value="volunteer">Volunteer / Coach / Helper</option>
+                <option value="general">General Inquiry</option>
+              </select>
+            </div>
+
+            <!-- Message -->
+            <div>
+              <label for="message" class="block text-sm font-semibold text-navy mb-2">Message (Optional)</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="Tell us a bit about your swimming experience, any questions, or how you'd like to get involved..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition resize-y"
+              ></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-lifesave-red hover:bg-lifesave-redDark text-white font-bold text-base shadow-lg transition-all hover:-translate-y-0.5"
+            >
+              Submit Interest
+            </button>
+
+            <!-- Friendly Submission Preview Message (shown by JS when action="#") -->
+            <div id="form-success-msg" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
+              <strong>Thanks for testing the form!</strong> Once you paste your free Formspree or Web3Forms endpoint into <code class="bg-emerald-100 px-1.5 py-0.5 rounded">index.html</code>, submissions will be delivered straight to your club inbox.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       8. FOOTER
+       EDIT: Update email address and social media URLs
+  ========================================================== -->
+  <footer class="bg-navy-dark text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-3 gap-8 items-start">
+
+        <!-- Club Summary -->
+        <div>
+          <p class="text-white font-extrabold text-lg">North Coast Surf Lifesaving Club</p>
+          <p class="text-sm text-slate-400 mt-1">Portrush, Northern Ireland</p>
+          <p class="text-xs text-lifesave-yellow font-semibold mt-2 uppercase tracking-wider">Affiliated with RLSS UK</p>
+        </div>
+
+        <!-- Contact Placeholder -->
+        <div>
+          <p class="text-white font-bold text-sm uppercase tracking-wider mb-3">Contact</p>
+          <a href="mailto:info@northcoastsurflifesaving.org" class="text-sm text-slate-300 hover:text-lifesave-yellow transition-colors">
+            info@northcoastsurflifesaving.org
+          </a>
+          <p class="text-xs text-slate-500 mt-1">[Placeholder email &mdash; update with your real address]</p>
+        </div>
+
+        <!-- Social Media Placeholders -->
+        <div>
+          <p class="text-white font-bold text-sm uppercase tracking-wider mb-3">Follow Us</p>
+          <div class="flex items-center gap-3">
+            <!-- TODO: Replace href="#" with your real Instagram & Facebook URLs -->
+            <a href="#" aria-label="Instagram" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-lifesave-red text-white text-xs font-semibold transition-colors">
+              Instagram
+            </a>
+            <a href="#" aria-label="Facebook" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-lifesave-red text-white text-xs font-semibold transition-colors">
+              Facebook
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; <span id="year">2027</span> North Coast Surf Lifesaving Club. All rights reserved.</p>
+        <p>Launching Summer 2027 &bull; Stay safe on the coast.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT (Mobile Menu, FAQ Accordion, Form Preview)
+  ========================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set current year automatically
+      const yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 1. Mobile Navigation Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-open-icon');
+      const closeIcon = document.getElementById('menu-close-icon');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      const toggleMenu = (forceClose = false) => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceClose ? false : isHidden;
+
+        mobileMenu.classList.toggle('hidden', !shouldOpen);
+        openIcon.classList.toggle('hidden', shouldOpen);
+        closeIcon.classList.toggle('hidden', !shouldOpen);
+        menuBtn.setAttribute('aria-expanded', String(shouldOpen));
+      };
+
+      menuBtn.addEventListener('click', () => toggleMenu());
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => toggleMenu(true));
+      });
+
+      // 2. Interactive FAQ Accordion
+      const accordionItems = document.querySelectorAll('.accordion-item');
+      accordionItems.forEach((item) => {
+        const trigger = item.querySelector('.accordion-trigger');
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+          // Close all other items for a clean single-open accordion
+          accordionItems.forEach((other) => other.classList.remove('open'));
+          if (!isOpen) {
+            item.classList.add('open');
+          }
+        });
+      });
+
+      // 3. Contact Form Preview Handler
+      // Only intercepts submission while action="#" so real Formspree/Web3Forms works normally
+      const form = document.getElementById('interest-form');
+      const successMsg = document.getElementById('form-success-msg');
+
+      form.addEventListener('submit', (event) => {
+        const action = form.getAttribute('action');
+        if (!action || action === '#') {
+          event.preventDefault();
+          successMsg.classList.remove('hidden');
+          form.reset();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
